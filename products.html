@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products — Basketball Development Hub</title>
+<meta name="description" content="Parent Handbook, Player Development Blueprint, Coach Resource Library, and Player Evaluation Services — resources for every stage of the basketball journey.">
+<style>
+/* ============================================================
+   Basketball Development Hub — Design Tokens
+   Palette: ink navy court + burnt hardwood orange + whistle gold
+   Type: Fraunces (display) / Inter (body) / IBM Plex Mono (utility)
+   Signature: play-diagram route lines (whiteboard X's & O's motif)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root{
+  --ink:        #10192C;
+  --ink-soft:   #1B2A47;
+  --ink-line:   #2C3D61;
+  --paper:      #EEE9DF;
+  --paper-dim:  #E3DCCC;
+  --white:      #FFFCF7;
+  --rust:       #C1571F;
+  --rust-dark:  #9C4416;
+  --gold:       #E8A33D;
+  --court:      #2F5D50;
+  --text-main:  #17213A;
+  --text-soft:  #4B5670;
+  --text-onink: #D9DEEA;
+  --text-onink-dim: #8E9BB8;
+
+  --serif: 'Fraunces', 'Georgia', serif;
+  --sans: 'Inter', -apple-system, sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+
+  --radius: 4px;
+  --max: 1180px;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  font-family:var(--sans);
+  color:var(--text-main);
+  background:var(--paper);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.55;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+h1,h2,h3,h4{
+  font-family:var(--serif);
+  font-weight:600;
+  line-height:1.08;
+  margin:0 0 .5em;
+  letter-spacing:-0.01em;
+}
+p{ margin:0 0 1em; }
+:focus-visible{ outline:2px solid var(--rust); outline-offset:3px; }
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+}
+
+.wrap{ max-width:var(--max); margin:0 auto; padding:0 24px; }
+.eyebrow{
+  font-family:var(--mono);
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--rust);
+  display:inline-block;
+  margin-bottom:14px;
+}
+.eyebrow.on-ink{ color:var(--gold); }
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky; top:0; z-index:100;
+  background:rgba(238,233,223,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--paper-dim);
+}
+.site-header .wrap{
+  display:flex; align-items:center; justify-content:space-between;
+  height:72px;
+}
+.brand{
+  display:flex; align-items:center; gap:10px;
+  font-family:var(--serif); font-weight:700; font-size:20px;
+  color:var(--ink);
+}
+.brand .mark{
+  width:30px; height:30px; border-radius:50%;
+  background:var(--ink);
+  position:relative; flex-shrink:0;
+}
+.brand .mark::before,.brand .mark::after{
+  content:''; position:absolute; border:1.4px solid var(--gold); border-radius:50%;
+}
+.brand .mark::before{ inset:4px; }
+.brand .mark::after{ inset:9px 4px; border-radius:50%; border-color:var(--rust); }
+
+.main-nav{ display:flex; align-items:center; gap:32px; }
+.main-nav a{
+  font-size:14.5px; font-weight:600; color:var(--text-soft);
+  transition:color .15s ease;
+}
+.main-nav a:hover{ color:var(--ink); }
+.main-nav a.current{ color:var(--rust); }
+.nav-cta{
+  background:var(--ink); color:var(--white) !important;
+  padding:10px 20px; border-radius:var(--radius);
+  font-weight:700 !important; font-size:13.5px !important;
+  transition:background .15s ease;
+}
+.nav-cta:hover{ background:var(--rust-dark); }
+.nav-toggle{
+  display:none; background:none; border:none; cursor:pointer;
+  width:40px; height:40px; padding:0; position:relative;
+}
+.nav-toggle span, .nav-toggle span::before, .nav-toggle span::after{
+  content:''; position:absolute; left:9px; right:9px; height:2px; background:var(--ink);
+}
+.nav-toggle span{ top:19px; }
+.nav-toggle span::before{ top:-7px; }
+.nav-toggle span::after{ top:7px; }
+
+@media (max-width:860px){
+  .main-nav{
+    position:fixed; inset:72px 0 0 0; background:var(--paper);
+    flex-direction:column; align-items:flex-start; gap:0;
+    padding:8px 24px 24px; transform:translateY(-8px); opacity:0; pointer-events:none;
+    transition:opacity .18s ease, transform .18s ease;
+    overflow-y:auto;
+  }
+  .main-nav.open{ transform:translateY(0); opacity:1; pointer-events:auto; }
+  .main-nav a{ width:100%; padding:14px 0; border-bottom:1px solid var(--paper-dim); font-size:16px; }
+  .nav-cta{ margin-top:16px; text-align:center; }
+  .nav-toggle{ display:block; }
+}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; gap:8px;
+  font-weight:700; font-size:14.5px;
+  padding:14px 26px; border-radius:var(--radius);
+  border:1.5px solid transparent; cursor:pointer;
+  transition:all .15s ease;
+  font-family:var(--sans);
+}
+.btn-primary{ background:var(--rust); color:var(--white); }
+.btn-primary:hover{ background:var(--rust-dark); }
+.btn-ghost-ink{ border-color:var(--ink-line); color:var(--text-onink); }
+.btn-ghost-ink:hover{ border-color:var(--gold); color:var(--gold); }
+.btn-ghost{ border-color:#C9BFA8; color:var(--ink); }
+.btn-ghost:hover{ border-color:var(--ink); }
+.btn-block{ width:100%; justify-content:center; }
+
+/* ---------- Hero ---------- */
+.hero{
+  background:var(--ink);
+  color:var(--text-onink);
+  padding:76px 0 96px;
+  position:relative;
+  overflow:hidden;
+}
+.hero .wrap{ position:relative; z-index:2; }
+.hero h1{
+  color:var(--white);
+  font-size:clamp(34px,5.4vw,60px);
+  max-width:15ch;
+}
+.hero h1 em{ font-style:italic; color:var(--gold); }
+.hero-sub{
+  max-width:52ch; font-size:18px; color:var(--text-onink-dim);
+  margin-bottom:34px;
+}
+.hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:64px; }
+
+/* route-line svg background signature */
+.route-field{ position:absolute; inset:0; z-index:1; opacity:.5; }
+.route-field svg{ width:100%; height:100%; }
+.route-field path{
+  fill:none; stroke:var(--ink-line); stroke-width:1.5;
+  stroke-dasharray:6 7;
+}
+.route-field path.hot{ stroke:var(--rust); opacity:.55; }
+
+/* ---------- Pathway cards ---------- */
+.pathways{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+  position:relative; z-index:2;
+}
+.pathway-card{
+  background:var(--ink-soft);
+  border:1px solid var(--ink-line);
+  border-radius:6px;
+  padding:28px 24px 26px;
+  transition:transform .18s ease, border-color .18s ease;
+}
+.pathway-card:hover{ transform:translateY(-4px); border-color:var(--gold); }
+.pathway-card .tag{
+  font-family:var(--mono); font-size:11px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--gold); margin-bottom:10px; display:block;
+}
+.pathway-card h3{ color:var(--white); font-size:22px; margin-bottom:8px; }
+.pathway-card p{ color:var(--text-onink-dim); font-size:14.5px; margin-bottom:18px; }
+.pathway-card .go{ font-weight:700; color:var(--white); font-size:14px; display:inline-flex; align-items:center; gap:6px; }
+.pathway-card .go .arrow{ transition:transform .15s ease; }
+.pathway-card:hover .go .arrow{ transform:translateX(4px); }
+
+@media (max-width:860px){ .pathways{ grid-template-columns:1fr; } }
+
+/* ---------- Section basics ---------- */
+section{ padding:88px 0; }
+.section-head{ max-width:640px; margin-bottom:48px; }
+.section-head.center{ margin-left:auto; margin-right:auto; text-align:center; }
+.section-head h2{ font-size:clamp(28px,3.6vw,40px); color:var(--ink); }
+.section-head p{ font-size:17px; color:var(--text-soft); }
+.on-ink{ background:var(--ink); color:var(--text-onink); }
+.on-ink h2{ color:var(--white); }
+.on-ink .section-head p{ color:var(--text-onink-dim); }
+
+/* ---------- Grid cards (generic) ---------- */
+.grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.grid-2{ display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+@media (max-width:860px){ .grid-3,.grid-2{ grid-template-columns:1fr; } }
+
+.card{
+  background:var(--white);
+  border:1px solid var(--paper-dim);
+  border-radius:6px;
+  padding:26px 24px;
+}
+.card h3{ font-size:19px; color:var(--ink); margin-bottom:8px; }
+.card p{ font-size:14.5px; color:var(--text-soft); }
+.card ul{ margin:14px 0 0; padding-left:18px; font-size:14px; color:var(--text-soft); }
+.card ul li{ margin-bottom:6px; }
+
+/* ---------- Process (real sequence only) ---------- */
+.process-steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; }
+.process-steps::before{
+  content:''; position:absolute; top:19px; left:8%; right:8%; height:1.5px;
+  background-image:linear-gradient(to right, var(--ink-line) 60%, rgba(0,0,0,0) 0%);
+  background-size:14px 2px; background-repeat:repeat-x;
+}
+.process-step{ position:relative; padding-right:18px; }
+.step-num{
+  font-family:var(--mono); font-weight:600; font-size:13px;
+  width:38px; height:38px; border-radius:50%;
+  background:var(--ink); color:var(--gold);
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:18px; position:relative; z-index:2;
+}
+.process-step h4{ font-size:16.5px; color:var(--ink); margin-bottom:6px; }
+.process-step p{ font-size:14px; color:var(--text-soft); }
+@media (max-width:860px){
+  .process-steps{ grid-template-columns:1fr; gap:28px; }
+  .process-steps::before{ display:none; }
+}
+
+/* ---------- Email capture ---------- */
+.capture-box{
+  background:var(--ink); color:var(--text-onink);
+  border-radius:10px; padding:48px;
+  display:grid; grid-template-columns:1.1fr 1fr; gap:40px; align-items:center;
+  position:relative; overflow:hidden;
+}
+.capture-box::after{
+  content:''; position:absolute; right:-60px; top:-60px; width:220px; height:220px;
+  border:1px dashed var(--ink-line); border-radius:50%;
+}
+.capture-copy .eyebrow{ color:var(--gold); }
+.capture-copy h2{ color:var(--white); font-size:clamp(24px,3vw,32px); }
+.capture-copy p{ color:var(--text-onink-dim); font-size:15.5px; }
+.capture-list{ list-style:none; padding:0; margin:18px 0 0; font-size:14.5px; color:var(--text-onink-dim); }
+.capture-list li{ padding-left:22px; position:relative; margin-bottom:8px; }
+.capture-list li::before{ content:'—'; position:absolute; left:0; color:var(--gold); }
+
+.email-form{
+  background:var(--ink-soft); border:1px solid var(--ink-line); border-radius:8px;
+  padding:26px; position:relative; z-index:2;
+}
+.email-form label{ font-size:13px; font-weight:600; color:var(--text-onink-dim); display:block; margin-bottom:6px; }
+.email-form input[type=text], .email-form input[type=email]{
+  width:100%; padding:13px 14px; border-radius:5px; border:1px solid var(--ink-line);
+  background:var(--ink); color:var(--white); font-size:15px; margin-bottom:14px;
+  font-family:var(--sans);
+}
+.email-form input::placeholder{ color:var(--text-onink-dim); }
+.form-note{ font-size:12px; color:var(--text-onink-dim); margin-top:10px; }
+.form-success{ display:none; text-align:center; padding:12px 0; }
+.form-success.show{ display:block; }
+.form-success .check{
+  width:44px; height:44px; border-radius:50%; background:var(--gold); color:var(--ink);
+  display:flex; align-items:center; justify-content:center; margin:0 auto 12px; font-weight:800; font-size:20px;
+}
+
+@media (max-width:860px){
+  .capture-box{ grid-template-columns:1fr; padding:32px 24px; }
+}
+
+/* ---------- Footer ---------- */
+.site-footer{ background:var(--ink); color:var(--text-onink-dim); padding:56px 0 28px; font-size:14px; }
+.footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:32px; margin-bottom:44px; }
+.footer-grid h5{ color:var(--white); font-size:13px; letter-spacing:.08em; text-transform:uppercase; font-family:var(--mono); font-weight:600; margin-bottom:16px; }
+.footer-grid a{ display:block; margin-bottom:10px; color:var(--text-onink-dim); transition:color .15s ease; }
+.footer-grid a:hover{ color:var(--gold); }
+.footer-brand p{ max-width:32ch; color:var(--text-onink-dim); font-size:14px; }
+.footer-bottom{ border-top:1px solid var(--ink-line); padding-top:22px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:13px; }
+@media (max-width:860px){ .footer-grid{ grid-template-columns:1fr 1fr; } }
+
+/* ---------- Utility ---------- */
+.tag-row{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:28px; }
+.filter-tag{
+  font-family:var(--mono); font-size:12.5px; font-weight:600; padding:8px 16px;
+  border-radius:20px; border:1px solid #C9BFA8; color:var(--text-soft); cursor:pointer;
+  background:transparent; transition:all .15s ease;
+}
+.filter-tag.active,.filter-tag:hover{ background:var(--ink); color:var(--gold); border-color:var(--ink); }
+
+.price-tag{ font-family:var(--mono); font-weight:600; color:var(--rust); font-size:14px; margin-bottom:12px; display:block; }
+.badge-founder{
+  display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:12px;
+  color:var(--court); border:1px solid var(--court); padding:6px 14px; border-radius:20px; margin-bottom:20px;
+}
+
+.page-hero{ background:var(--ink); color:var(--text-onink); padding:64px 0 56px; }
+.page-hero h1{ color:var(--white); font-size:clamp(30px,4.4vw,46px); max-width:18ch; }
+.page-hero p{ color:var(--text-onink-dim); font-size:17px; max-width:56ch; }
+
+.divider-route{ height:36px; margin:0 auto; max-width:var(--max); padding:0 24px; }
+.divider-route svg{ width:100%; height:100%; display:block; }
+.divider-route path{ fill:none; stroke:#C9BFA8; stroke-width:1.5; stroke-dasharray:5 7; }
+
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand"><span class="mark"></span>Basketball Development Hub</a>
+    <nav class="main-nav">
+      <a href="players.html">Players</a>
+      <a href="parents.html">Parents</a>
+      <a href="coaches.html">Coaches</a>
+      <a href="products.html" class="current">Products</a>
+      <a href="blog.html">From The Sideline</a>
+      <a href="about.html">About</a>
+      <a href="free-resources.html" class="nav-cta">Get The Free Roadmap</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow on-ink">Products</span>
+    <h1>Resources for every stage of the journey.</h1>
+    <p>Start free with the roadmap. Go deeper with the product built for exactly where you are — as a player, a parent, or a coach.</p>
+  </div>
+</section>
+
+<section style="padding-top:56px;">
+  <div class="wrap">
+    <div class="tag-row" data-filter-group="[data-tags]">
+      <button class="filter-tag active" data-filter="all">All Products</button>
+      <button class="filter-tag" data-filter="parent">Parents</button>
+      <button class="filter-tag" data-filter="player">Players</button>
+      <button class="filter-tag" data-filter="coach">Coaches</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" data-tags="parent">
+        <span class="price-tag">Flagship Guide</span>
+        <h3>The Basketball Parent Handbook</h3>
+        <p>The complete guide to understanding development, evaluating AAU and training options, and navigating recruiting — written so you never have to guess what your role is at each stage.</p>
+        <ul>
+          <li>Youth-to-high-school development roadmap</li>
+          <li>AAU & training program evaluation frameworks</li>
+          <li>Recruiting timeline & realistic expectations</li>
+        </ul>
+      </div>
+
+      <div class="card" data-tags="player">
+        <span class="price-tag">Flagship Guide</span>
+        <h3>Player Development Blueprint</h3>
+        <p>A structured, position-aware plan for building skill and basketball IQ — the roadmap serious players use to train with purpose instead of just training hard.</p>
+        <ul>
+          <li>Skill progressions by position & stage</li>
+          <li>Basketball IQ development framework</li>
+          <li>Self-assessment checkpoints</li>
+        </ul>
+      </div>
+
+      <div class="card" data-tags="coach">
+        <span class="price-tag">Growing Library</span>
+        <h3>Coach Resource Library</h3>
+        <p>Practice plans, offensive and defensive systems, and coaching templates — everything needed to build a real development-first program, organized by season.</p>
+        <ul>
+          <li>Practice plan templates by phase of season</li>
+          <li>Offensive systems & defensive concepts</li>
+          <li>Parent communication & evaluation templates</li>
+        </ul>
+      </div>
+
+      <div class="card" data-tags="player parent">
+        <span class="price-tag">1:1 Service</span>
+        <h3>Player Evaluation Services</h3>
+        <p>An honest, structured evaluation of where a player currently stands — skill, IQ, and physical tools — with a clear, actionable next step for development.</p>
+        <ul>
+          <li>Structured evaluation across core skill areas</li>
+          <li>Written report with development priorities</li>
+          <li>Available for players at any stage</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-head center" style="margin-top:64px;">
+      <span class="eyebrow">More On The Way</span>
+      <h2>The library is built to grow</h2>
+      <p>New roadmaps, guides, and templates are added as the platform grows — this structure is built to scale with the journey, not stay static.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand" style="color:#fff;margin-bottom:12px;"><span class="mark"></span>BDH</div>
+        <p>Helping basketball players, parents, and coaches navigate the journey from youth basketball to high school and beyond.</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <a href="players.html">Players</a>
+        <a href="parents.html">Parents</a>
+        <a href="coaches.html">Coaches</a>
+        <a href="blog.html">From The Sideline</a>
+      </div>
+      <div>
+        <h5>Platform</h5>
+        <a href="products.html">Products</a>
+        <a href="free-resources.html">Free Resources</a>
+        <a href="about.html">About BDH</a>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <a href="mailto:hello@basketballdevelopmenthub.com">hello@basketballdevelopmenthub.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Basketball Development Hub</span>
+      <span>Built by coaches, for the journey.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Basketball Development Hub — shared behavior
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  // Mobile nav toggle
+  const toggle = document.querySelector('.nav-toggle');
+  const nav = document.querySelector('.main-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+  }
+
+  // Email capture forms
+  // NOTE FOR INTEGRATION: replace the fetch() call below with your ESP endpoint
+  // (ConvertKit, Mailchimp, Beehiiv, etc). Currently this just simulates success
+  // so the flow can be wired up without a backend yet.
+  document.querySelectorAll('.email-form').forEach(form => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const emailInput = form.querySelector('input[type=email]');
+      const btn = form.querySelector('button[type=submit]');
+      const successEl = form.querySelector('.form-success');
+      const fieldsEl = form.querySelector('.form-fields');
+
+      if (!emailInput.checkValidity()) {
+        emailInput.reportValidity();
+        return;
+      }
+
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+
+      // ---- Replace this block with a real API call, e.g.:
+      // fetch('https://api.convertkit.com/v3/forms/FORM_ID/subscribe', {
+      //   method: 'POST',
+      //   headers: {'Content-Type':'application/json'},
+      //   body: JSON.stringify({ api_key: 'YOUR_KEY', email: emailInput.value })
+      // }).then(...);
+      setTimeout(() => {
+        if (fieldsEl) fieldsEl.style.display = 'none';
+        if (successEl) successEl.classList.add('show');
+        form.dataset.submitted = 'true';
+      }, 500);
+    });
+  });
+
+  // Simple tag filters (products / blog pages) — client-side show/hide
+  document.querySelectorAll('[data-filter-group]').forEach(group => {
+    const tags = group.querySelectorAll('.filter-tag');
+    const targetSelector = group.dataset.filterGroup;
+    const items = document.querySelectorAll(targetSelector);
+    tags.forEach(tag => {
+      tag.addEventListener('click', () => {
+        tags.forEach(t => t.classList.remove('active'));
+        tag.classList.add('active');
+        const val = tag.dataset.filter;
+        items.forEach(item => {
+          if (val === 'all' || item.dataset.tags?.includes(val)) {
+            item.style.display = '';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+  });
+
+});
+
+</script>
+</body>
+</html>
